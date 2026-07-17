@@ -2,7 +2,7 @@ from django.http import HttpResponse
 
 
 def index(request):
-    html = """<!DOCTYPE html>
+    html = r"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -160,7 +160,7 @@ def index(request):
 </div>
 
 <script>
-const USER_REQUEST = "Build a TriangleIP Analytics Portal with a top navigation bar of three tabs: Patent Lookup, Examiner Analysis, and Art Unit Predictor. Clicking a tab switches the main content without a full page reload, and each tab keeps its own state and error handling. Default to the Patent Lookup tab. Patent Lookup tab: a search box for a patent/application number; on submit call the patent-lookup search API and show title, patent number, status, filing date, grant date, examiner, and group art unit in cards. Examiner Analysis tab: a search box with live suggestions (min 2 chars) from the examiner suggest API; when I pick a name call BOTH the overview and allowance-rate APIs and show four stat cards (Total Applications, Grant Rate %, Average Pendency, Average Office Actions) and a bar chart of allowed vs rejected counts per category. Art Unit Predictor tab: a textarea (min 50 words) for an invention description; on Predict call the predictor API and list the predicted group art units with their confidence rating and allowance rate. Each tab shows a placeholder before any input, a loading state while fetching, and an error card on failure. Use only real API data, and include a Diagnostics panel that reflects whichever tab is active.";
+const USER_REQUEST = 'Build a TriangleIP Analytics Portal with a top navigation bar of three tabs: Patent Lookup, Examiner Analysis, and Art Unit Predictor. Clicking a tab switches the main content without a full page reload, and each tab keeps its own state and error handling. Default to the Patent Lookup tab. Patent Lookup tab: a search box for a patent/application number; on submit call the patent-lookup search API and show title, patent number, status, filing date, grant date, examiner, and group art unit in cards. Examiner Analysis tab: a search box with live suggestions (min 2 chars) from the examiner suggest API; when I pick a name call BOTH the overview and allowance-rate APIs and show four stat cards (Total Applications, Grant Rate %, Average Pendency, Average Office Actions) and a bar chart of allowed vs rejected counts per category. Art Unit Predictor tab: a textarea (min 50 words) for an invention description; on Predict call the predictor API and list the predicted group art units with their confidence rating and allowance rate. Each tab shows a placeholder before any input, a loading state while fetching, and an error card on failure. Use only real API data, and include a Diagnostics panel that reflects whichever tab is active.';
 
 let activeTab = 'patent';
 let selectedExaminer = '';
@@ -421,7 +421,7 @@ const predictorWordcount = document.getElementById('predictor-wordcount');
 const predictorBtn = document.getElementById('predictor-btn');
 
 predictorTextarea.addEventListener('input', function() {
-  const words = this.value.trim().split(/\\s+/).filter(w => w.length > 0).length;
+  const words = this.value.trim().split(/\s+/).filter(w => w.length > 0).length;
   predictorWordcount.textContent = words + ' words' + (words < 50 ? ' — minimum 50 required' : ' — ready to predict');
   predictorWordcount.className = 'word-count ' + (words < 50 ? 'warn' : 'ok');
   predictorBtn.disabled = words < 50;
@@ -429,7 +429,7 @@ predictorTextarea.addEventListener('input', function() {
 
 async function predictGAU() {
   const text = predictorTextarea.value.trim();
-  const words = text.split(/\\s+/).filter(w => w.length > 0).length;
+  const words = text.split(/\s+/).filter(w => w.length > 0).length;
   if (words < 50) return;
   resetDiag();
   diagData.calls.push('POST /tip-api/v1/predictor/predict (multipart/form-data)');
